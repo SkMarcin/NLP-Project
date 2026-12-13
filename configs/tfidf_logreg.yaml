@@ -1,0 +1,52 @@
+model_name: tfidf_logreg
+seed: 42
+
+data_config: configs/data.yaml
+
+preprocessing:
+  lowercase: true
+  strip_urls: true
+  collapse_whitespace: true
+  strip_punctuation: false
+
+tfidf:
+  analyzer: word
+  sublinear_tf: true
+
+logreg:
+  solver: lbfgs
+  max_iter: 1000
+  tol: 0.001
+  random_state: 42
+
+tuning:
+  # Primary metric used to select the best configuration on the validation split
+  selection_metric: accuracy
+  param_grid:
+    ngram_range:
+      - [1, 1]
+      - [1, 2]
+    min_df:
+      - 2
+      - 5
+    max_features:
+      - 20000
+      - 50000
+    C:
+      - 0.2
+      - 1.0
+      - 5.0
+    class_weight:
+      - null
+      - balanced
+
+inference:
+  warmup_runs: 1
+  timing_repeats: 5
+  scale_per_n: 1000
+  hardware: cpu
+
+outputs:
+  model_path: models/tfidf_logreg.joblib
+  tuning_results_path: results/metrics/tfidf_logreg_tuning.csv
+  predictions_dir: results/predictions/tfidf_logreg

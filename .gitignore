@@ -1,0 +1,23 @@
+# Environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Data & model artifacts
+data/raw/
+data/processed/
+data/*.txt
+*:Zone.Identifier
+models/
+results/
+*.joblib
+*.pt
+*.bin
+*.safetensors
+
+# IDE
+.vscode/
+.idea/

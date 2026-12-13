@@ -1,0 +1,25 @@
+class_names:
+  - minus
+  - plus
+  - amb
+  - zero
+
+ece_bins: 10
+scale_per_n: 1000
+
+cost:
+  currency: PLN
+  # Reference cloud/CPU hourly estimates
+  cpu_hourly_rate: 0.20
+  gpu_hourly_rate: 1.20
+
+plots:
+  dpi: 200
+  format: png
+  figsize_cm: [7.0, 5.5]
+  output_dir: results/plots
+
+outputs:
+  metrics_dir: results/metrics
+  comparison_csv: results/metrics/comparison_summary.csv
+  comparison_json: results/metrics/comparison_summary.json

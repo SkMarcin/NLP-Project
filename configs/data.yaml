@@ -1,0 +1,30 @@
+raw_dir: data
+processed_dir: data/processed
+
+splits:
+  train: all.text.train.txt
+  val: all.text.dev.txt
+  test: all.text.test.txt
+
+class_names:
+  - minus
+  - plus
+  - amb
+  - zero
+
+# Mapping from PolEmo 2.0 raw fastText/CoNLL tags to the 4 target sentiment classes.
+# Both strong (_m / _s) or suffix variants map cleanly to the canonical label.
+label_mapping:
+  __label__meta_minus_m: minus
+  __label__meta_minus_s: minus
+  __label__meta_minus: minus
+  __label__meta_plus_m: plus
+  __label__meta_plus_s: plus
+  __label__meta_plus: plus
+  __label__meta_amb: amb
+  __label__meta_zero: zero
+
+split_file_tokens:
+  train: train
+  val: dev
+  test: test
