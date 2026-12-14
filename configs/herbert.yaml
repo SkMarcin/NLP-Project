@@ -1,0 +1,29 @@
+model_name: herbert
+pretrained_model: allegro/herbert-base-cased
+seed: 42
+
+data_config: configs/data.yaml
+
+training:
+  max_length: 512
+  batch_size: 16
+  eval_batch_size: 32
+  epochs: 4
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  fp16: true
+  selection_metric: accuracy
+  num_workers: 2
+
+inference:
+  warmup_runs: 1
+  timing_repeats: 3
+  scale_per_n: 1000
+  hardware: gpu
+
+outputs:
+  checkpoint_dir: models/herbert
+  history_path: results/metrics/herbert_training_history.csv
+  predictions_dir: results/predictions/herbert

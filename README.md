@@ -27,7 +27,15 @@ Opcjonalne nadpisanie parametrów z linii poleceń:
 python train_tfidf.py --config configs/tfidf_logreg.yaml --set tuning.selection_metric=macro_f1
 ```
 
-## 3. Ewaluacja, kalibracja (ECE) i wykresy
+## 3. HerBERT (`allegro/herbert-base-cased`)
+
+Wymaga `torch` z obsługą CUDA oraz `transformers`:
+```bash
+pip install torch transformers
+python train_herbert.py --config configs/herbert.yaml
+```
+
+## 4. Ewaluacja, kalibracja (ECE) i wykresy
 
 ```bash
 python evaluate.py \
@@ -35,9 +43,15 @@ python evaluate.py \
   --predictions results/predictions/tfidf_logreg/test.jsonl \
   --timing results/predictions/tfidf_logreg/test_timing.json \
   --name tfidf_logreg
+
+python evaluate.py \
+  --config configs/eval.yaml \
+  --predictions results/predictions/herbert/test.jsonl \
+  --timing results/predictions/herbert/test_timing.json \
+  --name herbert
 ```
 
-## 4. Testy
+## 5. Testy
 
 ```bash
 pytest
